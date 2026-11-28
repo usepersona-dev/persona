@@ -45,7 +45,7 @@ export function ChatPage({ persona }: { persona: Persona }) {
   const { agent, busy, send, sent, upload, discard } = usePersonaChat(persona.id)
   const [replying, setReplying] = useState<ChatItem>()
   const rows = chatRows(agent, sent)
-  const failure = agent.error?.message ?? turnFailure(agent.view)
+  const failure = turnFailure(agent.view) ?? agent.error?.message
 
   function onSend(text: string, files: FileDetail[]) {
     send(text, files, replying)
