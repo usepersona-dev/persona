@@ -13,7 +13,7 @@
     "test:integration": "vitest run --project integration",
     "eval": "eve eval",
     "contract:emit": "prisma contract emit",
-    "db:migrate": "prisma db verify --signature-only --json | grep -q '\"situation\":\"releaseCandidateSchema\"' && prisma db sign --no-advance-ref; prisma db migrate",
+    "db:migrate": "prisma db migrate",
     "autumn:push": "atmn push --yes"
   },
   "dependencies": {
