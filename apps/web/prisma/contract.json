@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1",
+  "formatVersion": 1,
   "targetFamily": "sql",
   "target": "postgres",
-  "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
+  "profileHash": "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310",
   "roots": {
     "api_keys": {
       "model": "ApiKey",
@@ -4728,26 +4728,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "personas_project_id_idx_6ad92603"
-                  },
-                  "onDelete": "cascade",
-                  "source": {
-                    "columns": [
-                      "project_id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "personas"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "projects"
-                  }
-                },
-                {
-                  "index": {
                     "name": "personas_org_id_idx_36e6cd90"
                   },
                   "onDelete": "cascade",
@@ -4764,6 +4744,26 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "organizations"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "personas_project_id_idx_6ad92603"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "project_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "personas"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "projects"
                   }
                 }
               ],
@@ -5067,26 +5067,6 @@
                 },
                 {
                   "index": {
-                    "name": "runs_webhook_id_idx_bc5fb5d1"
-                  },
-                  "onDelete": "setNull",
-                  "source": {
-                    "columns": [
-                      "webhook_id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "runs"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "webhooks"
-                  }
-                },
-                {
-                  "index": {
                     "name": "runs_trigger_id_idx_9b550a5d"
                   },
                   "onDelete": "setNull",
@@ -5103,6 +5083,26 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "triggers"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "runs_webhook_id_idx_bc5fb5d1"
+                  },
+                  "onDelete": "setNull",
+                  "source": {
+                    "columns": [
+                      "webhook_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "runs"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "webhooks"
                   }
                 }
               ],
@@ -5771,26 +5771,6 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "trigger_events_trigger_id_idx_9b550a5d"
-                  },
-                  "onDelete": "cascade",
-                  "source": {
-                    "columns": [
-                      "trigger_id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "trigger_events"
-                  },
-                  "target": {
-                    "columns": [
-                      "id"
-                    ],
-                    "namespaceId": "public",
-                    "tableName": "triggers"
-                  }
-                },
-                {
-                  "index": {
                     "name": "trigger_events_run_id_idx_61d39f90"
                   },
                   "onDelete": "cascade",
@@ -5807,6 +5787,26 @@
                     ],
                     "namespaceId": "public",
                     "tableName": "runs"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "trigger_events_trigger_id_idx_9b550a5d"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "trigger_id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "trigger_events"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "triggers"
                   }
                 }
               ],
@@ -6818,10 +6818,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "9c2e3b8c5810721bd1f562f5985036ff478b2c1943ec83c7114ce64a56526edc"
+    "storageHash": "f294286ff4f19b86330ae713a9ea4e4e90a851b10bbd4c5f7192e29044594161"
   },
   "execution": {
-    "executionHash": "78b43e5b1c8aa2d568d98b412b8a820d10f8152ad556fce2308b42527230b92b",
+    "executionHash": "1f25bcd3bbe32e2e087892456817e53e5424352145b51857ca0e0133f2735203",
     "mutations": {
       "defaults": [
         {
@@ -7250,37 +7250,28 @@
       ]
     }
   },
-  "capabilities": {
-    "postgres": {
-      "distinctOn": true,
-      "forKeyShare": true,
-      "forNoKeyUpdate": true,
-      "jsonAgg": true,
-      "lateral": true,
-      "limit": true,
-      "orderBy": true,
-      "returning": true
-    },
-    "sql": {
-      "checkConstraint": true,
-      "defaultInInsert": true,
-      "enums": true,
-      "forShare": true,
-      "forUpdate": true,
-      "insertOnConflictSkip": true,
-      "insertOnConflictTarget": true,
-      "insertOnConflictWithoutTarget": true,
-      "jsonAgg": true,
-      "jsonAggWithoutTruncation": true,
-      "lateral": true,
-      "lockNowait": true,
-      "lockOf": true,
-      "lockSkipLocked": true,
-      "outerReferencesInDerivedTables": true,
-      "returning": true,
-      "scalarList": true
-    }
-  },
+  "requiredCapabilities": [
+    "conn.interactiveTransactions",
+    "db.checkConstraint",
+    "db.defaultInInsert",
+    "db.distinctOn",
+    "db.forKeyShare",
+    "db.forNoKeyUpdate",
+    "db.forShare",
+    "db.forUpdate",
+    "db.insertOnConflictSkip",
+    "db.insertOnConflictTarget",
+    "db.insertOnConflictWithoutTarget",
+    "db.jsonAgg",
+    "db.jsonAggWithoutTruncation",
+    "db.lateral",
+    "db.lockNowait",
+    "db.lockOf",
+    "db.lockSkipLocked",
+    "db.outerReferencesInDerivedTables",
+    "db.returning",
+    "db.scalarList"
+  ],
   "extensions": {},
   "meta": {},
   "_generated": {
