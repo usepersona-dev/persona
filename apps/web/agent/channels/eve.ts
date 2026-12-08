@@ -1,5 +1,5 @@
 import { extractBearerToken, HttpError, localDev, verifyJwtHmac, type AuthFn } from "eve/channels/auth"
-import { eveChannel } from "eve/channels/eve"
+import { eveChannel, type EveSessionAccess } from "eve/channels/eve"
 import type { SessionAuthContext } from "eve/context"
 
 import { AGENT_TOKEN, getSession, readAgentTokenSecret, toPrincipal } from "@/usecases/agent"
@@ -25,7 +25,7 @@ async function verifyToken(request: Request) {
   const verified = await verifyJwtHmac(token, { ...AGENT_TOKEN, secret })
   if (!verified.ok) return null
 
-  const attributes = {...verified.sessionAuth.attributes, channel: "web"}
+  const attributes = { ...verified.sessionAuth.attributes, channel: "web" }
   const principal = toPrincipal(attributes)
   return principal
 }
@@ -40,4 +40,10 @@ async function requireOwnSession(principal: SessionAuthContext, request: Request
   if (!session) throw new HttpError(409, { code: "session_not_ready", message: "The session is not ready to accept commands. Retry shortly." })
 }
 
-export default eveChannel({ auth: [agentToken, localDev()] })
+// eve admits only the principals that started a session; Persona admits any caller whose persona owns it, such as the dashboard on a WhatsApp chat or a teammate on a web chat
+const ownSession: EveSessionAccess = async (caller, { sessionId }) => Boolean(await getSession(caller, sessionId))
+
+export default eveChannel({
+  auth: [agentToken, localDev()],
+  sessionAccess: ownSession
+})
