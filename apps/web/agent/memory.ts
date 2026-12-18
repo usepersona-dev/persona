@@ -39,7 +39,15 @@ export default defineMemory({
         await Promise.race([saved, sleep(LIMIT_MS)])
       },
     },
-    tools,
+    async tools(context) {
+      if (!tools) return null
+
+      const all = await tools(context)
+      if (!all) return null
+
+      const { search, read_session, read_document, remember, forget, forget_matching } = all
+      return { search, read_session, read_document, remember, forget, forget_matching }
+    },
   }),
   scope(ctx) { return readCaller(ctx).personaId },
 })
