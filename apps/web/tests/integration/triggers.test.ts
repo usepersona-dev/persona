@@ -153,9 +153,9 @@ test("a chat with reports off hears nothing of a trigger run", async () => {
   const to = () => ({ send: async (message: unknown) => { told.push(message); return { sessionId: "session_chat" } } })
   const request = new Request(`https://persona.test/eve/v1/triggers/${triggerId}/${run!.id}/report`, { method: "POST", headers: { authorization: `Bearer ${RUN_SECRET}` } })
 
-  await db.orm.public.Link.where({ id: linkId }).update({ reports: false })
+  await db.orm.public.Link.where({ id: linkId }).updateFirst({ reports: false })
   const response = await routeOf("/eve/v1/triggers/:triggerId/:runId/report").handler(request, { params: { triggerId, runId: run!.id }, to } as never)
-  await db.orm.public.Link.where({ id: linkId }).update({ reports: true })
+  await db.orm.public.Link.where({ id: linkId }).updateFirst({ reports: true })
   assert.equal(response.status, 202)
   assert.equal(told.length, 0)
 })

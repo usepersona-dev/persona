@@ -86,7 +86,7 @@ export async function updateCredential(caller: Caller, credentialId: string, inp
 
   let updated = credential.value
   if (Object.keys(changes).length > 0) {
-    const row = await db.orm.public.Credential.where({ id: credentialId }).update(changes)
+    const row = await db.orm.public.Credential.where({ id: credentialId }).updateFirst(changes)
     if (!row) return err("not_found", "This credential does not exist.")
     updated = row
   }
@@ -102,7 +102,7 @@ export async function removeCredential(caller: Caller, credentialId: string) {
   const credential = await findCredential(caller, credentialId)
   if (!credential.ok) return credential
 
-  await db.orm.public.Credential.where({ id: credentialId }).delete()
+  await db.orm.public.Credential.where({ id: credentialId }).deleteFirst()
   await removeSecrets([credentialId])
   return ok(undefined)
 }

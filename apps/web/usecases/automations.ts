@@ -54,7 +54,7 @@ export async function updateAutomation(caller: Caller, automationId: string, inp
   if (!hasAt && !hasCron) return err("invalid", "Keep a one-time date, a repeating schedule, or both.")
 
   const next = nextRunAt(after, new Date())
-  const updated = await db.orm.public.Schedule.where({ id: automationId }).update({ ...changes, nextRunAt: next })
+  const updated = await db.orm.public.Schedule.where({ id: automationId }).updateFirst({ ...changes, nextRunAt: next })
   if (!updated) return err("not_found", "This automation does not exist.")
 
   return ok(updated)
@@ -64,7 +64,7 @@ export async function removeAutomation(caller: Caller, automationId: string) {
   const automation = await findAutomation(caller, automationId)
   if (!automation.ok) return automation
 
-  await db.orm.public.Schedule.where({ id: automationId }).delete()
+  await db.orm.public.Schedule.where({ id: automationId }).deleteFirst()
   return ok(undefined)
 }
 

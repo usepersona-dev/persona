@@ -106,9 +106,9 @@ test("a webhook run tells every chat of the persona that gets reports, whatever 
   assert.equal(told.sent.length, 1)
   assert.match(String(told.sent[0]), /Tea ran out\./)
 
-  await db.orm.public.Link.where({ id: linkId }).update({ reports: false })
+  await db.orm.public.Link.where({ id: linkId }).updateFirst({ reports: false })
   const off = await reportRun(stock.id, stockRun.id)
-  await db.orm.public.Link.where({ id: linkId }).update({ reports: true })
+  await db.orm.public.Link.where({ id: linkId }).updateFirst({ reports: true })
   assert.equal(off.status, 202)
   assert.equal(off.sent.length, 0)
 })

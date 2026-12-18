@@ -78,7 +78,7 @@ export async function updateSkill(caller: Caller, skillId: string, input: z.inpu
   }
   if (Object.keys(changes).length === 0) return skill
 
-  const updated = await db.orm.public.Skill.where({ id: skillId }).update(changes)
+  const updated = await db.orm.public.Skill.where({ id: skillId }).updateFirst(changes)
   if (!updated) return err("not_found", "This skill does not exist.")
 
   return ok(updated)
@@ -88,7 +88,7 @@ export async function removeSkill(caller: Caller, skillId: string) {
   const skill = await findSkill(caller, skillId)
   if (!skill.ok) return skill
 
-  await db.orm.public.Skill.where({ id: skillId }).delete()
+  await db.orm.public.Skill.where({ id: skillId }).deleteFirst()
   return ok(undefined)
 }
 

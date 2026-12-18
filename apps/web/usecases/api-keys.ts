@@ -33,7 +33,7 @@ export async function revokeApiKey(caller: Caller, apiKeyId: string) {
   const apiKey = await db.orm.public.ApiKey.where({ id: apiKeyId, orgId: caller.orgId }).first()
   if (!apiKey) return err("not_found", "This API key does not exist.")
 
-  await db.orm.public.ApiKey.where({ id: apiKeyId }).delete()
+  await db.orm.public.ApiKey.where({ id: apiKeyId }).deleteFirst()
   return ok(undefined)
 }
 
@@ -45,7 +45,7 @@ export async function authenticateApiKey(key: string): Promise<Caller | null> {
   if (!apiKey) return null
 
   const lastUsed = apiKey.lastUsedAt ? Date.parse(apiKey.lastUsedAt) : 0
-  if (Date.now() - lastUsed > TOUCH_AFTER_MS) await db.orm.public.ApiKey.where({ id: apiKey.id }).update({ lastUsedAt: new Date().toISOString() })
+  if (Date.now() - lastUsed > TOUCH_AFTER_MS) await db.orm.public.ApiKey.where({ id: apiKey.id }).updateFirst({ lastUsedAt: new Date().toISOString() })
 
   const caller = { orgId: apiKey.orgId, userId: apiKey.userId }
   return caller

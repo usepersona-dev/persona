@@ -153,7 +153,7 @@ export async function updateFile(caller: Caller, fileId: string, input: z.input<
   const key = fileKey(next.personaId, next.id)
   await s3Files.update(key, { public: next.public ? "true" : "false", name: encodeURIComponent(next.name) })
 
-  const updated = await db.orm.public.File.where({ id: fileId }).update(changes)
+  const updated = await db.orm.public.File.where({ id: fileId }).updateFirst(changes)
   if (!updated) return err("not_found", "This file does not exist.")
 
   return ok(updated)
@@ -184,7 +184,7 @@ export async function completeFileReplace(caller: Caller, fileId: string) {
   const encodedName = encodeURIComponent(file.value.name)
   await s3Files.update(key, { public: isPublic, name: encodedName })
 
-  const updated = await db.orm.public.File.where({ id: fileId }).update({ contentType: stored.value.contentType, size: stored.value.size })
+  const updated = await db.orm.public.File.where({ id: fileId }).updateFirst({ contentType: stored.value.contentType, size: stored.value.size })
   if (!updated) return err("not_found", "This file does not exist.")
 
   return ok(updated)
@@ -195,7 +195,7 @@ export async function removeFile(caller: Caller, fileId: string) {
   if (!file.ok) return file
 
   await s3Files.remove([fileKey(file.value.personaId, file.value.id)])
-  await db.orm.public.File.where({ id: fileId }).delete()
+  await db.orm.public.File.where({ id: fileId }).deleteFirst()
   return ok(undefined)
 }
 

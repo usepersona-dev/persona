@@ -64,7 +64,7 @@ export async function updateConnection(caller: Caller, connectionId: string, inp
 
   let updated = connection.value
   if (Object.keys(changes).length > 0) {
-    const row = await db.orm.public.Connection.where({ id: connectionId }).update(changes)
+    const row = await db.orm.public.Connection.where({ id: connectionId }).updateFirst(changes)
     if (!row) return err("not_found", "This connection does not exist.")
     updated = row
   }
@@ -81,7 +81,7 @@ export async function removeConnection(caller: Caller, connectionId: string) {
   const connection = await findConnection(caller, connectionId)
   if (!connection.ok) return connection
 
-  await db.orm.public.Connection.where({ id: connectionId }).delete()
+  await db.orm.public.Connection.where({ id: connectionId }).deleteFirst()
   await removeSecrets([connectionId])
   return ok(undefined)
 }

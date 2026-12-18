@@ -41,7 +41,7 @@ export async function updateWebhook(caller: Caller, webhookId: string, input: z.
   if (!webhook.ok) return webhook
   if (Object.keys(changes).length === 0) return ok(withUrl(webhook.value))
 
-  const updated = await db.orm.public.Webhook.where({ id: webhookId }).update(changes)
+  const updated = await db.orm.public.Webhook.where({ id: webhookId }).updateFirst(changes)
   if (!updated) return err("not_found", "This webhook does not exist.")
 
   const result = withUrl(updated)
@@ -52,7 +52,7 @@ export async function removeWebhook(caller: Caller, webhookId: string) {
   const webhook = await findWebhook(caller, webhookId)
   if (!webhook.ok) return webhook
 
-  await db.orm.public.Webhook.where({ id: webhookId }).delete()
+  await db.orm.public.Webhook.where({ id: webhookId }).deleteFirst()
   return ok(undefined)
 }
 

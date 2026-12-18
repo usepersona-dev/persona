@@ -91,7 +91,7 @@ export async function connectMetaLine(caller: Caller, projectId: string, input: 
     const pin = String(randomInt(0, 1_000_000)).padStart(6, "0")
     const registered = await registerNumber(accessToken, number.id, pin)
     if (!registered.ok) return dropLine(line.id, registered.error.message)
-    await db.orm.public.MetaLine.where({ id: line.id }).update({ pin })
+    await db.orm.public.MetaLine.where({ id: line.id }).updateFirst({ pin })
   }
 
   return ok(line)
@@ -107,7 +107,7 @@ export async function removeMetaLine(caller: Caller, lineId: string) {
   if (sharing.length === 1) await unsubscribeAccount(accessToken, wabaId).catch(() => undefined)
 
   await db.orm.public.Link.where({ channel: "whatsapp_meta", line: phoneNumberId }).deleteAll()
-  await db.orm.public.MetaLine.where({ id }).delete()
+  await db.orm.public.MetaLine.where({ id }).deleteFirst()
   return ok(undefined)
 }
 
@@ -133,7 +133,7 @@ function readSharedKeys() {
 }
 
 async function dropLine(lineId: string, message: string) {
-  await db.orm.public.MetaLine.where({ id: lineId }).delete()
+  await db.orm.public.MetaLine.where({ id: lineId }).deleteFirst()
   return err("invalid", message)
 }
 

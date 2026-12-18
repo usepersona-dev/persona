@@ -83,7 +83,7 @@ export async function removeBrowserAndTask(caller: Caller, personaId: string, br
   const open = await listActiveBrowsers(browserId)
   await Promise.all(open.map((item) => stopBrowser(item.id)))
 
-  await db.orm.public.Browser.where({ id: browserId }).update({ closedAt: new Date().toISOString() })
+  await db.orm.public.Browser.where({ id: browserId }).updateFirst({ closedAt: new Date().toISOString() })
   return ok(undefined)
 }
 

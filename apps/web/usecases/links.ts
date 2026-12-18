@@ -43,7 +43,7 @@ export async function removeLinkCode(caller: Caller, code: string) {
   const persona = await getPersona(caller, linkCode.personaId)
   if (!persona.ok) return err("not_found", "This code does not exist.")
 
-  await db.orm.public.LinkCode.where({ code }).delete()
+  await db.orm.public.LinkCode.where({ code }).deleteFirst()
   return ok(undefined)
 }
 
@@ -63,10 +63,10 @@ export async function redeemLinkCode(input: z.input<typeof redeemInput>) {
   if (!allowed) return err("not_found", "This code does not work on this number.")
 
   const existing = await db.orm.public.Link.where({ channel, line, externalId }).first()
-  if (existing) await db.orm.public.Link.where({ channel, line, externalId }).update({ personaId: persona.id, label: label ?? existing.label, phone: phone ?? existing.phone })
+  if (existing) await db.orm.public.Link.where({ channel, line, externalId }).updateFirst({ personaId: persona.id, label: label ?? existing.label, phone: phone ?? existing.phone })
   else await db.orm.public.Link.create({ channel, line, externalId, personaId: persona.id, label: label ?? null, phone: phone ?? null })
 
-  await db.orm.public.LinkCode.where({ code }).delete()
+  await db.orm.public.LinkCode.where({ code }).deleteFirst()
   return ok({ personaId: persona.id, personaName: persona.name })
 }
 
@@ -78,7 +78,7 @@ export async function findLinkedPersona(input: z.input<typeof address>) {
   const link = await db.orm.public.Link.include("persona").where({ channel, line, externalId }).first()
   if (!link) return ok(null)
 
-  await db.orm.public.Link.where({ id: link.id }).update({ lastMessageAt: new Date().toISOString() })
+  await db.orm.public.Link.where({ id: link.id }).updateFirst({ lastMessageAt: new Date().toISOString() })
   return ok(link)
 }
 
@@ -104,7 +104,7 @@ export async function updateLink(caller: Caller, ref: z.input<typeof address>, i
   const persona = await getPersona(caller, link.personaId)
   if (!persona.ok) return err("not_found", "This person is not linked.")
 
-  const updated = await db.orm.public.Link.where({ id: link.id }).update(changes.value)
+  const updated = await db.orm.public.Link.where({ id: link.id }).updateFirst(changes.value)
   if (!updated) return err("not_found", "This person is not linked.")
 
   return ok(updated)
@@ -121,7 +121,7 @@ export async function unlink(caller: Caller, input: z.input<typeof address>) {
   const persona = await getPersona(caller, link.personaId)
   if (!persona.ok) return err("not_found", "This person is not linked.")
 
-  await db.orm.public.Link.where({ channel, line, externalId }).delete()
+  await db.orm.public.Link.where({ channel, line, externalId }).deleteFirst()
   return ok(undefined)
 }
 

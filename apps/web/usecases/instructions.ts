@@ -47,7 +47,7 @@ export async function updateInstruction(caller: Caller, instructionId: string, i
   }
   if (Object.keys(changes).length === 0) return instruction
 
-  const updated = await db.orm.public.Instruction.where({ id: instructionId }).update(changes)
+  const updated = await db.orm.public.Instruction.where({ id: instructionId }).updateFirst(changes)
   if (!updated) return err("not_found", "This instruction does not exist.")
 
   return ok(updated)
@@ -57,7 +57,7 @@ export async function removeInstruction(caller: Caller, instructionId: string) {
   const instruction = await findInstruction(caller, instructionId)
   if (!instruction.ok) return instruction
 
-  await db.orm.public.Instruction.where({ id: instructionId }).delete()
+  await db.orm.public.Instruction.where({ id: instructionId }).deleteFirst()
   return ok(undefined)
 }
 

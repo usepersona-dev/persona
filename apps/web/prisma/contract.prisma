@@ -57,8 +57,8 @@ type TokenUsage {
   cacheWriteTokens  Int
   outputTokens      Int
   reasoningTokens   Int
-  marketCost        Decimal?
-  gatewayCost       Decimal?
+  marketCost        Decimal(as: string)?
+  gatewayCost       Decimal(as: string)?
 }
 
 type ImageUsage {
@@ -68,19 +68,19 @@ type ImageUsage {
   inputTokens     Int
   outputTokens    Int
   reasoningTokens Int
-  marketCost      Decimal
+  marketCost      Decimal(as: string)
 }
 
 type SpeechUsage {
   model      String
   characters Int
-  marketCost Decimal
+  marketCost Decimal(as: string)
 }
 
 type TranscriptionUsage {
   model      String
-  seconds    Decimal
-  marketCost Decimal
+  seconds    Decimal(as: string)
+  marketCost Decimal(as: string)
 }
 
 type VideoUsage {
@@ -88,7 +88,7 @@ type VideoUsage {
   seconds    Int
   resolution String
   audio      Boolean
-  marketCost Decimal
+  marketCost Decimal(as: string)
 }
 
 type BrowserUsage {
@@ -96,7 +96,7 @@ type BrowserUsage {
   model        String
   inputTokens  Int
   outputTokens Int
-  marketCost   Decimal
+  marketCost   Decimal(as: string)
 }
 
 type SandboxUsage {
@@ -106,7 +106,7 @@ type SandboxUsage {
   totalRunMs Int
   totalCpuMs Int
   memoryMb   Int
-  marketCost Decimal
+  marketCost Decimal(as: string)
 }
 
 enum RunStatus {
@@ -371,7 +371,7 @@ model Usage {
   orgId     String            @map("org_id")
   projectId String            @map("project_id")
   personaId String            @map("persona_id")
-  credits       Decimal
+  credits       Decimal(as: string)
   tokens        TokenUsage?
   image         ImageUsage?
   speech        SpeechUsage?

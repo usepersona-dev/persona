@@ -51,7 +51,7 @@ export async function removeTelegramBot(caller: Caller, telegramBotId: string) {
   if (token) await deleteWebhook(token.value).catch(() => undefined)
 
   await db.orm.public.Link.where({ channel: "telegram", line: bot.value.botId }).deleteAll()
-  await db.orm.public.TelegramBot.where({ id: bot.value.id }).delete()
+  await db.orm.public.TelegramBot.where({ id: bot.value.id }).deleteFirst()
   await removeSecrets([bot.value.id])
   return ok(undefined)
 }

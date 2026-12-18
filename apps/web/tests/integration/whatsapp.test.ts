@@ -101,7 +101,7 @@ test("a chat linked again on a new link is a new chat, with the new link's id", 
   assert.ok(before)
 
   // The link row goes, as when the persona it sat on is deleted, and the person links again
-  await db.orm.public.Link.where({ id: before.id }).delete()
+  await db.orm.public.Link.where({ id: before.id }).deleteFirst()
   const linkCode = await createLinkCode(persona.caller, persona.personaId)
   assert.ok(linkCode.ok)
   await receive({ type: "text", text: { body: `link ${linkCode.value.code}` } })

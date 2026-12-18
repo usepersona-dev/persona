@@ -62,7 +62,7 @@ export async function updateNote(caller: Caller, noteId: string, input: z.input<
   if (!note.ok) return note
   if (Object.keys(changes).length === 0) return note
 
-  const updated = await db.orm.public.Note.where({ id: noteId }).update(changes)
+  const updated = await db.orm.public.Note.where({ id: noteId }).updateFirst(changes)
   if (!updated) return err("not_found", "This note does not exist.")
 
   return ok(updated)
@@ -72,6 +72,6 @@ export async function removeNote(caller: Caller, noteId: string) {
   const note = await getNote(caller, noteId)
   if (!note.ok) return note
 
-  await db.orm.public.Note.where({ id: noteId }).delete()
+  await db.orm.public.Note.where({ id: noteId }).deleteFirst()
   return ok(undefined)
 }

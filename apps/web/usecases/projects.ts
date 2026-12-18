@@ -48,7 +48,7 @@ export async function updateProject(caller: Caller, projectId: string, input: z.
   if (!project.ok) return project
   if (Object.keys(changes).length === 0) return project
 
-  const updated = await db.orm.public.Project.where({ id: projectId }).update(changes)
+  const updated = await db.orm.public.Project.where({ id: projectId }).updateFirst(changes)
   if (!updated) return err("not_found", "This project does not exist.")
 
   return ok(updated)
@@ -73,7 +73,7 @@ export async function removeProject(caller: Caller, projectId: string) {
 
   await db.transaction(async (tx) => {
     if (telegramBots.length) await tx.orm.public.Link.where({ channel: "telegram" }).where((link) => link.line.in(telegramBots.map((bot) => bot.botId))).deleteAll()
-    await tx.orm.public.Project.where({ id: projectId }).delete()
+    await tx.orm.public.Project.where({ id: projectId }).deleteFirst()
   })
   await removeSecrets(botIds)
   return ok(undefined)

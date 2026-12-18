@@ -281,9 +281,9 @@ test("the report route tells every chat of the persona that gets reports what ca
   assert.equal(told.sent[0]?.idempotencyKey, `report:${factRun!.id}:${linkId}`)
   assert.equal(told.sent[0]?.threadId, chat)
 
-  await db.orm.public.Link.where({ id: linkId }).update({ reports: false })
+  await db.orm.public.Link.where({ id: linkId }).updateFirst({ reports: false })
   const off = await reportRun(fact.id, factRun!.id)
-  await db.orm.public.Link.where({ id: linkId }).update({ reports: true })
+  await db.orm.public.Link.where({ id: linkId }).updateFirst({ reports: true })
   assert.equal(off.status, 202)
   assert.equal(off.sent.length, 0)
 

@@ -72,7 +72,7 @@ export async function updatePersona(caller: Caller, personaId: string, input: z.
   if (!persona.ok) return persona
   if (Object.keys(changes).length === 0) return persona
 
-  const updated = await db.orm.public.Persona.where({ id: personaId }).update(changes)
+  const updated = await db.orm.public.Persona.where({ id: personaId }).updateFirst(changes)
   if (!updated) return err("not_found", "This persona does not exist.")
 
   return ok(updated)
@@ -91,7 +91,7 @@ export async function removePersona(caller: Caller, personaId: string) {
   await deleteAccounts(personaId).catch(() => 0)
   if (persona.value.composioSessionId) await deleteSession(persona.value.composioSessionId).catch(() => undefined)
 
-  await db.orm.public.Persona.where({ id: personaId }).delete()
+  await db.orm.public.Persona.where({ id: personaId }).deleteFirst()
   await removeSecrets(secretOwners)
   return ok(undefined)
 }

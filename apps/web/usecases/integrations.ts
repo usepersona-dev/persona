@@ -57,7 +57,7 @@ export async function openAppsSession(caller: Caller, personaId: string) {
   const accounts = await listAccounts(personaId)
   const names = [...new Set(accounts.map((account) => account.name))]
   const session = await openSession(personaId, persona.value.composioSessionId)
-  if (session.sessionId !== persona.value.composioSessionId) await db.orm.public.Persona.where({ id: personaId }).update({ composioSessionId: session.sessionId })
+  if (session.sessionId !== persona.value.composioSessionId) await db.orm.public.Persona.where({ id: personaId }).updateFirst({ composioSessionId: session.sessionId })
 
   const appsSession = { ...session, names }
   return ok(appsSession)

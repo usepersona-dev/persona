@@ -68,7 +68,7 @@ export async function updateTrigger(caller: Caller, triggerId: string, input: z.
   if (!trigger.ok) return trigger
   if (Object.keys(changes).length === 0) return ok(trigger.value)
 
-  const updated = await db.orm.public.Trigger.where({ id: triggerId }).update(changes)
+  const updated = await db.orm.public.Trigger.where({ id: triggerId }).updateFirst(changes)
   if (!updated) return err("not_found", "This trigger does not exist.")
 
   return ok(updated)
@@ -79,7 +79,7 @@ export async function removeTrigger(caller: Caller, triggerId: string) {
   if (!trigger.ok) return trigger
 
   await deleteTrigger(triggerId).catch(() => undefined)
-  await db.orm.public.Trigger.where({ id: triggerId }).delete()
+  await db.orm.public.Trigger.where({ id: triggerId }).deleteFirst()
   return ok(undefined)
 }
 
