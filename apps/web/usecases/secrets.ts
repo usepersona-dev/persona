@@ -32,7 +32,7 @@ export async function writeSecret(ownerId: string, values: readonly SecretValue[
   }
 
   const sealed = values.map((value) => ({ name: value.name, value: seal(ownerId, value.value) }))
-  await db.orm.public.Secret.upsert({ create: { ownerId, values: sealed }, update: { values: sealed }, conflictOn: { ownerId } })
+  await db.orm.public.Secret.upsert({ create: { ownerId, values: sealed }, update: { values: sealed }, conflictOn: ["ownerId"] })
   return values
 }
 

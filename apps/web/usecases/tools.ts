@@ -61,7 +61,7 @@ export async function updateTool(caller: Caller, personaId: string, name: string
   await db.orm.public.Tool.upsert({
     create: { personaId, name: named.value, ...parsed.value },
     update: parsed.value,
-    conflictOn: { personaId, name: named.value }
+    conflictOn: ["personaId", "name"]
   })
 
   const result = await listTools(caller, personaId)

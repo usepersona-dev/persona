@@ -40,11 +40,11 @@ export async function requireSession() {
 
 async function syncUser(authId: string) {
   const user = await getUser(authId)
-  return await db.orm.public.User.upsert({ create: user, update: user, conflictOn: { authId }, })
+  return await db.orm.public.User.upsert({ create: user, update: user, conflictOn: ["authId"], })
 }
 
 async function syncOrg(orgId: string) {
   const organization = await getOrganization(orgId)
-  const saved = await db.orm.public.Organization.upsert({ create: organization, update: organization, conflictOn: { orgId }, })
+  const saved = await db.orm.public.Organization.upsert({ create: organization, update: organization, conflictOn: ["orgId"], })
   return saved
 }
